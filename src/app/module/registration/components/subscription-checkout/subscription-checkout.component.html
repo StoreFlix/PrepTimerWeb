@@ -157,7 +157,7 @@
                             <label>CVV
                                 <span class="required-text">*</span>
                             </label>
-                            <input type="text" (keypress)="allowOnlyNumbers($event)" maxlength="3" [(ngModel)]="fusebillPaymentRequest.cvv" name="cvv"
+                            <input type="text" (keypress)="allowOnlyNumbers($event)" maxlength="4" [(ngModel)]="fusebillPaymentRequest.cvv" name="cvv"
                                 class="form-control width-100" placeholder="CVV" required #cvv="ngModel"/>
                                 <div *ngIf="paymentForm.submitted&& cvv.invalid" class="error-text">
                                     <div *ngIf="cvv.errors.required">Card cvv details are required</div>

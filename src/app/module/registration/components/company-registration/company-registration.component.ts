@@ -256,9 +256,6 @@ export class CompanyRegistrationComponent implements OnInit {
     // })
   }
 
-  fillData(){
-    this.regService.fillDataForTest();
-  }
 
 
 

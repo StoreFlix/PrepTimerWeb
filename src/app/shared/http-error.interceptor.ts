@@ -10,6 +10,11 @@ export class HttpErrorInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
 
+    // Only our own API gets the auth headers; third parties (Stax Bill card endpoint, Google, MapQuest) must never receive the login token
+    if (!request.url.startsWith(environment.baseUrl)) {
+      return next.handle(request);
+    }
+
     const id_token = localStorage.getItem('id_token');
     // if(!id_token){
     //   this.ShowMessage('Session Expired.','Redirecting to login screen','error',true);
@@ -68,14 +73,6 @@ export class HttpErrorInterceptor implements HttpInterceptor {
         }),
       });
     } 
-    if(request.url.includes("subscriptionplatform")){
-      request = request.clone({
-        headers: new HttpHeaders({
-          'Content-Type': 'application/json'
-        })
-      });
-    }
-
     if (request.url.toLowerCase().includes("label")) {
       if (headerDetails) {
         let headerMenus = (JSON.parse(headerDetails).headerMenuList || []);

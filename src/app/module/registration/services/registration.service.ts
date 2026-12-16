@@ -320,43 +320,6 @@ export class RegistrationService {
     return this._regSVC.addFusebillCustomer(fusBillCustReq);
   }
 
-  fillDataForTest(){
-    
-    let companyDetails = {id:0,name:"Test Company",phone:"9874561238",address1:"address1",address2:"address2",city:"PQR city" ,state:"NY"
-                          ,zipcode:"10547",county:"PASSAIC",country:"USA",logoFile:"test.png",isCommercial:1} ;
-    let storeDetails = {name:"Test Store",regionName:"West",territoryName:"Rosemead",subTerritoryName:"103",storeNumber:" 3478",phone:"9874561238"
-                          ,address1:"address1",address2:"address2",city:"Test city" ,state:"IL"
-                          ,zipcode:"52250",county:"COOK",country:"USA",latitude:"17.690474",longitude:"83.231049",timeZone:"Eastern Standard Time",UTCOffSet:-240} ;
-    let userDetails = {name:"testuser",email:"testuser@gmail.com",title:"ROD",firstName:"Test Fname",lastName:"Test Lname" ,
-                         password:"test123",landingPage:1,status:"N",phone1:"9874561238",phone2:"9874561235",userType:"C"
-                         } ;
-    let subscriptionDetails = [];
-
-
-    let testCustomer:CustomerDetails = new CustomerDetails();
-    testCustomer.companyDetails = companyDetails;
-    testCustomer.storeDetails = storeDetails;
-    testCustomer.userDetails = userDetails;
-    testCustomer.subscDetails = subscriptionDetails;
-
-    let fusebillPaymentRequest = new FullBillPaymentRequest();
-    fusebillPaymentRequest.customerId = 9475158;
-    //fusebillPaymentRequest.publicApiKey = "389364f9-a383-4519-be82-7b70f0e64352"; - Dev
-    fusebillPaymentRequest.publicApiKey = "da49be16-c81f-4571-b208-4d4e1b657eb9"; //Prod
-    fusebillPaymentRequest.cvv = 123;
-    fusebillPaymentRequest.makeDefault = true;
-    fusebillPaymentRequest.firstName = "Test";
-    fusebillPaymentRequest.lastName = "user";
-    fusebillPaymentRequest.cardNumber = "4111111111111111";
-    fusebillPaymentRequest.expirationMonth = 12;
-    fusebillPaymentRequest.expirationYear = 23;
-    fusebillPaymentRequest.cvv = 123;
-    fusebillPaymentRequest.paymentCollectOptions ={ "collectionAmount":1.35}
-    this.fusebillPaymentRequest.next(fusebillPaymentRequest);
-    this.customerDetails.next(testCustomer);
-
-  }
-
   setInitialValues(){
     let testCustomer:CustomerDetails = new CustomerDetails();
     testCustomer.companyDetails = new RegisterCompany();
