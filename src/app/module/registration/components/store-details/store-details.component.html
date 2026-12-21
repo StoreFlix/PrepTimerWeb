@@ -109,7 +109,7 @@
             <label  class="mb-1">Zip Code</label>
           
             <input type="text" maxlength="5" name="storeZipcode" class="form-control" [(ngModel)]="storeDetails.zipcode"
-            (keypress)="allowOnlyNumbers($event)" (ngModelChange)="calGeoCode()"  #storeZipcode="ngModel" placeholder="Enter Zip Code"/>
+            (keypress)="allowOnlyNumbers($event)"  #storeZipcode="ngModel" placeholder="Enter Zip Code"/>
 
              <div *ngIf="detailsForm.submitted && storeZipcode.invalid" class="error-text">
                 <div *ngIf="storeZipcode.errors.required">ZIP code details are required</div>

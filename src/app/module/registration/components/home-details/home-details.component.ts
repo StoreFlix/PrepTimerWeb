@@ -1,10 +1,7 @@
-import { Component,  ElementRef,  EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component,  EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroupDirective } from '@angular/forms';
 import { CustomerDetails, RegisterCompany } from '../../models/register-company';
 import { RegistrationService } from '../../services/registration.service';
-import { environment } from 'src/environments/environment';
-declare var L:any
-L.mapquest.key = environment.mapquestKey;
 
 @Component({
   selector: 'home-details',
@@ -17,12 +14,10 @@ export class HomeDetailsComponent implements OnInit {
 
   @ViewChild('detailsForm')companyDetailsForm:FormGroupDirective;
   @Output() formSubmitted = new EventEmitter<RegisterCompany>();
-  @ViewChild('mapContainer', {static: false}) gmap: ElementRef;
   
   companyDetails:RegisterCompany =new RegisterCompany();
   customerDetails:CustomerDetails;
   storeDetails:any;
-  validName:boolean = true;
   message:string;
   imgURL:any;
   companyfrachise:any;
@@ -31,7 +26,6 @@ export class HomeDetailsComponent implements OnInit {
   stateList:any[] = [];
   franchises:any[];
   homeMap:any ={};
-  map: any;
   
 
   ngOnInit(): void {
@@ -60,16 +54,10 @@ export class HomeDetailsComponent implements OnInit {
     });
 
     this.regService.homeMapDetails.subscribe((map)=>{
-      this.homeMap.latitude = map.latitude;
-      this.homeMap.longitude = map.longitude;
       this.homeMap.timeZone = map.timeZone;
     })
 
     
-  }
-
-  ngAfterViewInit() {
-    this.mapInitializer();
   }
 
   preview(files) {
@@ -91,10 +79,8 @@ export class HomeDetailsComponent implements OnInit {
 
   SubmitForm() {
     this.companyDetailsForm.onSubmit(undefined);
-    if (this.companyDetailsForm.form.valid && this.validName){
+    if (this.companyDetailsForm.form.valid){
       this.companyDetails.isCommercial = 0;
-      this.homeMap.latitude = parseFloat(this.homeMap.latitude).toFixed(2);
-      this.homeMap.longitude = parseFloat(this.homeMap.longitude).toFixed(2);
       this.customerDetails.companyDetails = this.companyDetails;
       this.regService.setCustomerDetails(this.customerDetails);
       this.regService.setHomeMapDetails(this.homeMap);
@@ -126,78 +112,4 @@ export class HomeDetailsComponent implements OnInit {
     }
   }
 
-  mapInitializer() {
-
-    if (this.homeMap.latitude || this.homeMap.longitude) {
-      let latLng = { lat: this.homeMap.latitude, lng: this.homeMap.longitude }
-      this.LoadMapBylatlang(latLng);
-      return;
-    }
-
-    L.mapquest.geocoding().geocode('USA', (error, response) => {
-      let location = response.results[0].locations[0];
-      let latLng = location.displayLatLng;
-      if (this.map) {
-        this.map.remove();
-      }
-      this.map = L.mapquest.map(this.gmap.nativeElement, {
-        center: latLng,
-        layers: L.mapquest.tileLayer('map'),
-        zoom: 1
-      });
-      this.map.addControl(L.mapquest.control());
-    });
-  }
-
-  createMap(error, response) {
-    var location = response.results[0].locations[0];
-    var latLng = location.displayLatLng;
-
-    if(latLng){
-      this.homeMap.latitude = latLng.lat;
-      this.homeMap.longitude = latLng.lng;
-    }
-    this.LoadMapBylatlang(latLng);
-    this.map.addControl(L.mapquest.control());
-  }
-
-  calGeoCode(){
-    let address = [this.companyDetails.address1,this.companyDetails.address2,
-    this.companyDetails.city,this.companyDetails.country,this.companyDetails.zipcode].join(',');
-
-    if(address)
-       L.mapquest.geocoding().geocode(address, this.createMap.bind(this));
-  }
-
-  latlangChanged() {
-    if (this.map) {
-      this.map.remove();
-    }
-
-    let latLng = { lat: this.homeMap.latitude, lng: this.homeMap.longitude }
-    this.LoadMapBylatlang(latLng)
-  }
-
-   LoadMapBylatlang(latLng: any) {
-    if (this.map)
-      this.map.remove();
-    this.map = L.mapquest.map(this.gmap.nativeElement, {
-      center: latLng,
-      layers: L.mapquest.tileLayer('map'),
-      zoom: 8
-    });
-    L.marker(latLng, {
-      icon: L.mapquest.icons.marker(),
-      draggable: false
-    }).addTo(this.map);
-  }
-
-  checkValidCompanyName(){
-    this.regService.setLoader(true);
-    this.regService.checkCustomerCompanyName(this.companyDetails.name).subscribe((res)=>{
-      this.validName = !res;
-      this.regService.setLoader(false);
-    })
-  }
- 
 }

@@ -9,7 +9,5 @@ export const environment = {
 
   profileUrl: "https://portal.storelynk.com/Generic/UpdateProfile",
   alertUrl: "https://portal.storelynk.com/Alerts/AlertProfile",
-  mapApiKey:"AIzaSyCe119kBF2IvNA5YpDt9f6EwljN5s73Pl8",
   siteurl:"https://portal.storelynk.com",
-  mapquestKey: "GXk0NVfBONPqeGJGmXynFZHaZvSKoYYI"
 };

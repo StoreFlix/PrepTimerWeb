@@ -6,8 +6,6 @@ import { environment } from 'src/environments/environment';
 
 import { AddFuseBillCustomerRquest, BillingAddress, CreateSubscriptionRequest, CustomerDetails, CustomerRegistrationRequest, FullBillPaymentRequest, FusebillInvoiceRequest, RegisterCompany, RegisterStore, RegisterUser, SubscriptionRequest, TaxationAddress, ViewSubscriptionsResponse } from '../models/register-company';
 import {  Router } from '@angular/router';
-declare var L:any
-L.mapquest.key = environment.mapquestKey;
 @Injectable({
   providedIn: 'root'
 })
@@ -126,10 +124,6 @@ export class RegistrationService {
     return this._regSVC.getCompanyFuseBillId();
   }
 
-  getLatLangValues(){
-    return this._regSVC.getLatLangValues();
-  }
-
   viewSubscriptions(customerId) {
     return this._regSVC.viewSubscriptions(customerId);
   }
@@ -148,10 +142,6 @@ export class RegistrationService {
 
   checkCustomerLoginName(userName){
     return this._regSVC.checkCustomerLoginName(userName);
-  }
-
-  checkCustomerCompanyName(companyName){
-    return this._regSVC.checkCustomerCompanyName(companyName);
   }
 
   getCompanyAddress(){
@@ -252,6 +242,13 @@ export class RegistrationService {
           this.paymentsubmitted.next(true);
       }
       )
+  },
+  (error)=>{
+    // 429: AddFusebillCustomer limits how many customers one address can create
+    let msg = error.status == 429 ? 'Too many attempts. Please try again later.' : 'Error in customer creation. Please try again.';
+    this.ShowMessage(msg,'','error');
+    this.reponseloading.next(false);
+    this.paymentsubmitted.next(true);
   });
   }
 
@@ -668,18 +665,6 @@ export class RegistrationService {
       custDetails.userDetails.phone1 =  '';
 
 
-    let address = [custDetails.storeDetails.address1, custDetails.storeDetails.address2,
-    custDetails.storeDetails.city, custDetails.storeDetails.country, custDetails.storeDetails.zipcode].join(',');
-    if (address) {
-      L.mapquest.geocoding().geocode(address, (error, response) => {
-        let location = response.results[0].locations[0];
-        let latLng = location.displayLatLng;
-        if (latLng) {
-          custDetails.storeDetails.latitude = latLng.lat;
-          custDetails.storeDetails.longitude = latLng.lng;
-        }
-      });
-    }
     return  custDetails;
   }
   

@@ -12,9 +12,7 @@ export const environment = {
   logoutUrl: "https://digital.antunes.com/",
   profileUrl: "http://demo.storeflix.com/Generic/UpdateProfile",
   alertUrl: "http://demo.storeflix.com/Alerts/AlertProfile",
-  mapApiKey:"AIzaSyCe119kBF2IvNA5YpDt9f6EwljN5s73Pl8",
   siteurl:"http://demo.storeflix.com",
-  mapquestKey: "GXk0NVfBONPqeGJGmXynFZHaZvSKoYYI"
 
 };
 

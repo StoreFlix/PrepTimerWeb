@@ -10,7 +10,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
 
-    // Only our own API gets the auth headers; third parties (Stax Bill card endpoint, Google, MapQuest) must never receive the login token
+    // Only our own API gets the auth headers; third parties (such as the Stax Bill card endpoint) must never receive the login token
     if (!request.url.startsWith(environment.baseUrl)) {
       return next.handle(request);
     }

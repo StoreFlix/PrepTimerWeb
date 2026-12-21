@@ -38,11 +38,6 @@ export class RegistrationHttpService {
     return this.http.post(url, body);
   }
 
-  checkCompanyNameExists(name:string){
-    let url = `${this._baseUrl}api/Customer/CheckCustomerCompanyName`;
-    return this.http.post(url, name);
-  }
-
   createActivateSubscription(body:any){
     let url = `${this._baseUrl}api/Customer/CreateActivateSubscription`;
     return this.http.post(url, body);
@@ -68,11 +63,6 @@ export class RegistrationHttpService {
     return this.http.post<any>(url,{});
   }
 
-  checkCustomerCompanyName(companyName){
-    let url= `${this._baseUrl}api/Customer/CheckCustomerCompanyName?strCustomerCompanyName=${companyName}`
-    return this.http.post<any>(url,{});
-  }
-
   getCompanyAddress(){
     let url= `${this._baseUrl}api/Customer/GetCompanyPaymentAddress`
     return this.http.get<any>(url);
@@ -82,12 +72,5 @@ export class RegistrationHttpService {
   manageSubscriptions(customerId){
     let url= `${this._baseUrl}api/Customer/ManageSubscriptions?CustomerId=${customerId}`
     return this.http.get<any>(url);
-  }
-
-  getLatLangValues(){
-    let address = '1600+Amphitheatre+Parkway,+Mountain+View,+CA'
-    let mapKey = environment.mapApiKey;
-    let url =`https://maps.googleapis.com/maps/api/geocode/json?address=${address}&key=${mapKey}}`;
-    return this.http.post<any>(url,{});
   }
 }
